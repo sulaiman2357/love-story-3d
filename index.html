@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>Our Story</title>
+<meta name="description" content="A little universe, just for you." />
+
+<!-- Typography: Italiana (thin romantic display serif) + Jost (quiet geometric body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- WebGL canvas the whole experience is painted on -->
+  <canvas id="scene"></canvas>
+
+  <!-- Hard-cut veil used between distant "locations" in the world -->
+  <div id="fadeOverlay"></div>
+
+  <!-- Story captions -->
+  <div id="captions" aria-live="polite">
+    <p class="line line-a"></p>
+    <p class="line line-b"></p>
+  </div>
+
+  <!-- Opening gate: browsers block audio until a gesture, so this doubles as the "start" ritual -->
+  <div id="gate">
+    <div class="gate-inner">
+      <span class="gate-spark"></span>
+      <button id="beginBtn" class="begin-btn">Begin Our Story <span class="heart-glyph">❤</span></button>
+      <p class="gate-hint">turn your sound on</p>
+    </div>
+  </div>
+
+  <!-- Gift interaction -->
+  <button id="openGiftBtn" class="ghost-btn hidden">Open Your Surprise <span class="heart-glyph">❤</span></button>
+
+  <!-- Final glass card -->
+  <div id="card" class="glass-card hidden">
+    <p class="card-line"></p>
+  </div>
+
+  <!-- Small persistent beating heart on the very last screen -->
+  <div id="finalHeart" class="final-heart hidden">
+    <svg viewBox="0 0 32 29" width="34" height="31">
+      <path d="M16 29 C-4 15 -1 -1 8 0 C12 0.3 15 3 16 6 C17 3 20 0.3 24 0 C33 -1 36 15 16 29 Z" />
+    </svg>
+  </div>
+
+  <!-- Ambient score. Autoplay will likely be blocked until the gate is tapped — that's expected. -->
+  <audio id="score" src="assets/music/theme.mp3" loop preload="auto"></audio>
+
+  <div id="webglFallback" class="hidden">
+    <p>Your browser can't quite render this little universe.<br>Try opening this on a newer phone or desktop browser. ❤</p>
+  </div>
+
+  <!-- Import map so the bare "three" specifier resolves to the CDN build -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

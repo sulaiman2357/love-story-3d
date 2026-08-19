@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+:root{
+  --void:        #06060a;
+  --nebula:      #100c18;
+  --rosegold:    #e3b8a0;
+  --blush:       #d98a94;
+  --ember:       #c9536a;
+  --gold:        #d9b46a;
+  --glow:        #fff2e2;
+  --ink:         rgba(255,246,236,0.86);
+  --ink-dim:     rgba(255,246,236,0.5);
+  --display:     'Italiana', serif;
+  --body:        'Jost', sans-serif;
+  --ease:        cubic-bezier(.22,.68,.2,1);
+}
+
+*{ box-sizing:border-box; }
+html,body{
+  margin:0; padding:0; width:100%; height:100%;
+  background:var(--void); overflow:hidden;
+  font-family:var(--body); color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+}
+
+#scene{
+  position:fixed; inset:0; width:100%; height:100%; display:block;
+}
+
+#fadeOverlay{
+  position:fixed; inset:0; background:var(--void); z-index:40;
+  opacity:0; pointer-events:none; transition:opacity 1s var(--ease);
+}
+#fadeOverlay.show{ opacity:1; }
+
+/* ==========================================================================
+   Captions
+   ========================================================================== */
+#captions{
+  position:fixed; left:0; right:0; top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.9rem;
+  text-align:center; padding:0 8vw; pointer-events:none; z-index:20;
+}
+.line{
+  margin:0; opacity:0; transform:translateY(14px);
+  transition:opacity 1.6s var(--ease), transform 1.6s var(--ease);
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(1.35rem, 3.6vw, 2.6rem);
+  letter-spacing:.02em; line-height:1.35;
+  color:var(--glow);
+  text-shadow:0 0 24px rgba(233,180,150,.45), 0 0 60px rgba(201,83,106,.25);
+}
+.line.show{ opacity:1; transform:translateY(0); }
+.line-b{ font-family:var(--body); font-weight:300; font-style:italic;
+  font-size:clamp(1rem, 2.2vw, 1.35rem); color:var(--ink-dim); }
+
+/* ==========================================================================
+   Opening gate
+   ========================================================================== */
+#gate{
+  position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse at center, rgba(16,12,24,.2), var(--void) 78%);
+  transition:opacity 1.4s var(--ease), visibility 1.4s;
+}
+#gate.gate-closed{ opacity:0; visibility:hidden; pointer-events:none; }
+.gate-inner{ display:flex; flex-direction:column; align-items:center; gap:1.1rem; }
+.gate-spark{
+  width:6px; height:6px; border-radius:50%; background:var(--glow);
+  box-shadow:0 0 20px 6px rgba(255,242,226,.65);
+  animation:pulseSpark 2.6s ease-in-out infinite;
+  margin-bottom:.4rem;
+}
+@keyframes pulseSpark{ 0%,100%{ transform:scale(1); opacity:.6; } 50%{ transform:scale(1.8); opacity:1; } }
+
+.begin-btn, .ghost-btn{
+  font-family:var(--body); font-weight:400; letter-spacing:.14em; text-transform:uppercase;
+  font-size:.78rem; color:var(--glow);
+  background:rgba(233,180,150,.06);
+  border:1px solid rgba(233,180,150,.45);
+  padding:1rem 2rem; border-radius:999px; cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:background .5s var(--ease), box-shadow .5s var(--ease), transform .3s var(--ease);
+}
+.begin-btn:hover, .ghost-btn:hover{
+  background:rgba(233,180,150,.14);
+  box-shadow:0 0 34px rgba(201,83,106,.35);
+  transform:translateY(-2px);
+}
+.heart-glyph{ color:var(--ember); margin-left:.4em; }
+.gate-hint{ font-size:.72rem; letter-spacing:.08em; color:var(--ink-dim); margin-top:1.1rem; }
+
+.ghost-btn{
+  position:fixed; left:50%; bottom:9vh; transform:translateX(-50%);
+  z-index:30; opacity:0; transition:opacity 1.2s var(--ease), transform .3s var(--ease);
+}
+.ghost-btn.hidden{ opacity:0; pointer-events:none; }
+.ghost-btn.visible{ opacity:1; pointer-events:auto; }
+
+/* ==========================================================================
+   Glass card (Scene 6)
+   ========================================================================== */
+.glass-card{
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%) scale(.92);
+  width:min(86vw, 460px); min-height:180px;
+  display:flex; align-items:center; justify-content:center; text-align:center; padding:2.4rem 2rem;
+  background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+  border:1px solid rgba(255,242,226,.22);
+  border-radius:18px;
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 30px 90px rgba(0,0,0,.55), inset 0 0 40px rgba(233,180,150,.06);
+  z-index:25; opacity:0; transition:opacity 1.4s var(--ease), transform 1.4s var(--ease);
+}
+.glass-card.visible{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+.glass-card.hidden{ display:none; }
+.card-line{
+  font-family:var(--display); font-size:clamp(1.15rem, 3vw, 1.7rem);
+  line-height:1.5; color:var(--glow); margin:0;
+  text-shadow:0 0 18px rgba(233,180,150,.35);
+}
+
+/* ==========================================================================
+   Final beating heart
+   ========================================================================== */
+.final-heart{
+  position:fixed; left:50%; bottom:9vh; transform:translateX(-50%);
+  z-index:20; opacity:0; transition:opacity 2s var(--ease);
+}
+.final-heart.hidden{ opacity:0; }
+.final-heart svg path{ fill:var(--ember); filter:drop-shadow(0 0 14px rgba(201,83,106,.85)); }
+.final-heart.visible{ opacity:1; animation:beat 1.15s ease-in-out infinite; }
+@keyframes beat{
+  0%,100%{ transform:translateX(-50%) scale(1); }
+  20%{ transform:translateX(-50%) scale(1.18); }
+  40%{ transform:translateX(-50%) scale(.96); }
+  60%{ transform:translateX(-50%) scale(1.1); }
+}
+
+/* ==========================================================================
+   Misc
+   ========================================================================== */
+#webglFallback{
+  position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+  background:var(--void); color:var(--ink); text-align:center; padding:2rem;
+  font-family:var(--display); font-size:1.4rem; line-height:1.6;
+}
+.hidden{ display:none !important; }
+
+::selection{ background:rgba(201,83,106,.4); }
+
+@media (max-width:600px){
+  .glass-card{ padding:1.8rem 1.4rem; }
+  #captions{ padding:0 10vw; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .final-heart.visible{ animation:none; }
+  .gate-spark{ animation:none; }
+}

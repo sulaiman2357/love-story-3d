@@ -810,7 +810,7 @@ async function runStory() {
   await fadeUniform(starfield, 0.5, 2000);
   await beat('I am waiting for you', 3200);
   await beat('Thanky maya 😘', 3000);
-  await beat('😌😌', 3000);
+  await beat('😌🌸', 3000);
   const fh = document.getElementById('finalHeart');
   fh.classList.remove('hidden');
   await nextFrame();
